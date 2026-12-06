@@ -1,8 +1,10 @@
 {
   "name": "BOS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tagline": "Your Personal Desktop",
   "defaultTheme": "dark",
   "language": "tr-TR",
-  "qrPayload": "BOS-LOGIN:<secret-token>"
+  "port": 8765,
+  "session_ttl_seconds": 150,
+  "qr_login": "phone_approval_same_wifi"
 }
