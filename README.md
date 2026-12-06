@@ -1,43 +1,33 @@
-# BOS Web Desktop 1.0
+# BOS 1.1 — Telefonla QR Girişli Masaüstü
 
-Bu sürüm Python masaüstü arayüzünün HTML/CSS/JavaScript ile hazırlanmış web uygulaması karşılığıdır. Bağımsız bir işletim sistemi veya Linux kernel'i değildir; tarayıcı içinde çalışan bir masaüstü deneyimidir.
+BOS artık bilgisayarda gösterilen QR kodu telefonla taratır: telefon bir onay bağlantısı açar, **Girişi onayla** düğmesine basılınca bilgisayardaki BOS masaüstü açılır.
 
-## Çalıştırma (Pardus)
+## APPLE deposunda sayfalar
+- `index.html` — bilgisayar QR kilit ekranı
+- `phone.html` — telefondan açılan onay sayfası
+- `index1.html` — BOS masaüstü ana sayfası (önceki masaüstü uygulamaları korunur)
+- `app.js`, `styles.css`, `config.json` — masaüstü uygulaması ve ayarları
+- `lock.js` — bilgisayar QR oluşturma ve onay bekleme
+- `server.py` — bilgisayar/telefon arasında yerel ağ onay sunucusu
 
-1. ZIP dosyasını çıkar.
-2. Terminalde BOS-Web klasörüne gir.
-3. Şunu çalıştır:
+## Pardus'ta çalıştırma
+1. APPLE deposunu bilgisayarına indir veya klonla.
+2. Bilgisayar ve telefon aynı Wi-Fi ağına bağlansın.
+3. Terminalde depo klasörüne girip çalıştır:
 
 ```bash
-python3 -m http.server 8000
+chmod +x start.sh
+./start.sh
 ```
 
-4. Tarayıcıda `http://localhost:8000` adresini aç.
+4. Bilgisayarda `http://127.0.0.1:8765/index.html` adresini aç.
+5. Telefon kamerasıyla ekrandaki QR kodu okut.
+6. Telefonda açılan BOS sayfasında **Girişi onayla** düğmesine bas.
+7. Bilgisayar otomatik olarak `index1.html` masaüstüne geçer.
 
-Python burada yalnızca statik HTML dosyalarını sunar; uygulamanın kendisi HTML, CSS ve JavaScript'tir. Kamera erişimi için `file://` yerine `localhost` veya HTTPS kullan.
-
-## QR ile giriş
-
-- İlk giriş anahtarı `config.json` içindeki `qrPayload` alanında bulunur.
-- QR görseli `qr-key.png` dosyasıdır. Bu görseli başka ekranda açıp BOS kameraya okut.
-- Tarayıcı yerel `BarcodeDetector` desteğine sahipse onu kullanır; desteklemiyorsa QR çözümlemek için internet üzerinden jsQR kütüphanesini yükler.
-- jsQR kütüphanesi yüklenemezse QR taraması o tarayıcıda çalışmayabilir. Chrome/Edge veya BarcodeDetector destekleyen güncel bir tarayıcı kullan.
-- `config.json` ve `qr-key.png` birlikte tutulmalıdır. QR bir erişim anahtarıdır; paylaşma.
-
-## Özellikler
-
-- Full-screen BOS masaüstü / kilit ekranı
-- Kamera ile QR okutma
-- Ana sayfa ve uygulama başlatıcısı
-- Dosya seçme / klasör içeriğini listeleme (tarayıcı izinleriyle sınırlı)
-- Web adresi ve arama açma
-- Yerel notlar ve TXT dışa aktarma
-- JSON veri dışa aktarma
-- Hesap makinesi
-- Tarayıcı / ekran / ağ durumu bilgileri
-- Açık/koyu tema, oturum kilitleme
-- PWA manifest dosyası
-
-## Tarayıcı sınırları
-
-Web sayfası tüm diske doğrudan erişemez, işletim sisteminin terminalini açamaz, bilgisayarı kapatamaz/yeniden başlatamaz ve gerçek Linux kullanıcı oturumunu kilitleyemez. Dosyalar için kullanıcının seçtiği dosyalara erişir; terminal ve güç işlevleri bu yüzden gerçek sistem komutu çalıştırmaz.
+## Önemli
+- Telefon ve bilgisayar aynı yerel Wi-Fi ağında olmalı. Misafir Wi-Fi ağlarında cihazlar arası bağlantı engellenebilir.
+- QR kodu tek kullanımlık ve 150 saniye sürelidir. Yeni QR üretildiğinde önceki istek geçersiz olur.
+- Telefon bağlantısı için Python sunucusu gerekir; GitHub Pages statik olduğu için tek başına telefondan bilgisayara yerel onay iletemez.
+- Bu prototip BOS web arayüzünü korur; Linux oturumunu veya diski kilitlemez. Gerçek cihaz güvenliği için Linux ekran kilidi/disk şifrelemesi kullanılmalıdır.
+- QR kod bağlantısı HTTP üzerinden yerel ağda taşınır; yalnızca güvendiğin ağda test et.
