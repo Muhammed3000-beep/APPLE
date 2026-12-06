@@ -27,14 +27,14 @@
       <div class="lock-clock" id="lock-clock">00:00</div>
       <h1>Bilgisayar kilitli.</h1>
       <p class="muted">Giriş bağlantısını telefonun kamerasıyla okut. Açılan sayfada <b>Girişi onayla</b> düğmesine bas.</p>
-      <div class="qr-panel"><canvas id="bos-qr" aria-label="Telefondan açılacak BOS giriş QR kodu"></canvas></div>
+      <div class="qr-panel"><div id="bos-qr" role="img" aria-label="Telefondan açılacak BOS giriş QR kodu"></div></div>
       <p id="lock-status" class="status-line" aria-live="polite">Güvenli QR bağlantısı hazırlanıyor…</p>
       <p id="qr-hint" class="qr-caption">Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olmalı.</p>
       <button class="primary-btn" id="new-qr" type="button">Yeni QR oluştur</button>
     </section>
     <div class="lock-bottom"><span>BOS DESKTOP 1.1</span><span>PHONE APPROVAL</span></div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="./qrcode.min.js"></script>
   <script src="lock.js"></script>
 </body>
 </html>
