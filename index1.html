@@ -112,10 +112,8 @@
   </main>
 
   <div class="modal hidden" id="scanner-modal"><div class="modal-card scanner-card"><button class="modal-close" data-close="scanner-modal">×</button><div class="eyebrow">SECURE ACCESS</div><h2>QR kodunu okut</h2><p class="muted">BOS QR anahtarını kameraya göster.</p><video id="camera-video" autoplay muted playsinline></video><div id="scan-message" class="status-line">Kamera başlatılıyor…</div><button class="secondary-btn full-btn" data-close="scanner-modal">Vazgeç</button></div></div>
-  <div class="modal hidden" id="key-modal"><div class="modal-card key-card"><button class="modal-close" data-close="key-modal">×</button><div class="eyebrow">YOUR BOS ACCESS KEY</div><h2>QR anahtarın</h2><img src="qr-key.png" alt="BOS giriş QR anahtarı" class="key-image"><p class="muted">QR görselini indirip başka bir ekranda aç. BOS kamerasıyla bu kodu okut.</p><a class="primary-btn download-key" href="qr-key.png" download="BOS-QR-Key.png">QR kodunu indir ↓</a><p class="tiny-warning">Bu kodu gizli tut. QR anahtarını bilen herkes oturumu açabilir.</p></div></div>
   <div class="modal hidden" id="power-modal"><div class="modal-card"><button class="modal-close" data-close="power-modal">×</button><div class="eyebrow">POWER OPTIONS</div><h2>BOS güç menüsü</h2><p class="muted">Web sürümü bilgisayarı kapatamaz veya yeniden başlatamaz.</p><div class="power-actions"><button class="primary-btn" id="power-lock">Ekranı kilitle</button><button class="secondary-btn" id="power-reload">BOS'u yenile</button></div></div></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
