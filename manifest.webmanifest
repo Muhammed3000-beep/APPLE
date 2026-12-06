@@ -3,9 +3,9 @@
   "short_name": "BOS",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090e18",
-  "theme_color": "#090e18",
-  "description": "BOS browser-based desktop environment",
+  "background_color": "#0a101c",
+  "theme_color": "#0a101c",
+  "description": "BOS — modern personal desktop environment",
   "icons": [
     {
       "src": "assets/bos.svg",
