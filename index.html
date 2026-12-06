@@ -10,8 +10,9 @@
   <link rel="icon" href="assets/bos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .qr-panel{width:min(300px,78vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;margin:22px auto;display:grid;place-items:center}
-    #bos-qr{width:100%!important;height:auto!important;max-width:280px}
+    .qr-panel{width:min(300px,78vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;margin:22px auto;display:grid;place-items:center;overflow:hidden}
+    #bos-qr{width:280px;height:280px;max-width:100%;display:grid;place-items:center}
+    #bos-qr img,#bos-qr canvas{display:block;width:280px;height:280px;max-width:100%;object-fit:contain}
     .lock-content{width:min(540px,92vw)}
     .qr-caption{font-size:11px;color:#8fa2bf;line-height:1.6;overflow-wrap:anywhere}
     #new-qr{margin:12px auto 0;min-width:190px}
