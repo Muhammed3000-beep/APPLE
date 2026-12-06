@@ -23,7 +23,7 @@ chmod +x start.sh
 ./start.sh
 ```
 
-4. Bilgisayarda `http://127.0.0.1:8765/index.html` adresini aç.
+4. **Önemli:** Eski `python3 -m http.server` komutunu veya GitHub Pages adresini kullanma. Bunlar API çalıştırmaz. Bilgisayarda `./start.sh` ile başlayan BOS sunucusunu kullan ve `http://127.0.0.1:8765/index.html` adresini aç. Kilit ekranı önce `/api/health` kontrolü yapar.
 5. Telefon kamerasıyla ekrandaki QR kodu okut. Telefonun tarayıcısında `index2.html` açılır.
 6. Telefonda **Girişi onayla** düğmesine bas.
 7. Bilgisayar otomatik olarak `index1.html` masaüstüne geçer.
