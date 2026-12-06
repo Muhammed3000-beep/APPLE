@@ -30,7 +30,7 @@ class BOSHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def log_message(self, fmt, *args):
-        if self.path.startswith("/api/") or self.path.startswith("/phone.html?"):
+        if self.path.startswith("/api/") or self.path.startswith("/index2.html?"):
             return
         super().log_message(fmt, *args)
 
@@ -107,7 +107,7 @@ class BOSHandler(SimpleHTTPRequestHandler):
             if not ip:
                 SESSIONS.clear()
                 return self.send_json(503, {"error": "lan_ip_unavailable", "message": "Bilgisayarın yerel ağ IP adresi bulunamadı. Wi-Fi bağlantısını kontrol et."})
-            return self.send_json(200, {"token": token, "phoneUrl": f"http://{ip}:{PORT}/phone.html?token={token}", "expiresIn": TTL})
+            return self.send_json(200, {"token": token, "phoneUrl": f"http://{ip}:{PORT}/index2.html?token={token}", "expiresIn": TTL})
 
         if parsed.path == "/api/approve":
             token = str(payload.get("token", ""))
