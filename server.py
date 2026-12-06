@@ -64,6 +64,8 @@ class BOSHandler(SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return
+        if parsed.path == "/api/health":
+            return self.send_json(200, {"ok": True, "app": "BOS", "version": CONFIG.get("version", "1.1.0")})
         if parsed.path == "/api/status":
             token = parse_qs(parsed.query).get("token", [""])[0]
             session = SESSIONS.get(token)
