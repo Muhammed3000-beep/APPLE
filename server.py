@@ -95,7 +95,6 @@ class BOSHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/lock":
             SESSIONS.clear()
             BROWSER_SESSIONS.clear()
-            self.send_header("Clear-Site-Data", '"cache"')
             return self.send_json(200, {"state": "locked"})
 
         if parsed.path == "/api/start":
