@@ -3,38 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090e18">
+  <meta name="theme-color" content="#0a101c">
   <meta name="description" content="BOS — telefon ile QR onaylı bilgisayar girişi">
   <title>BOS — Güvenli Giriş</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/bos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .qr-panel{width:min(300px,78vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;margin:22px auto;display:grid;place-items:center;overflow:hidden}
-    #bos-qr{width:280px;height:280px;max-width:100%;display:grid;place-items:center}
-    #bos-qr img,#bos-qr canvas{display:block;width:280px;height:280px;max-width:100%;object-fit:contain}
-    .lock-content{width:min(540px,92vw)}
-    .qr-caption{font-size:11px;color:#8fa2bf;line-height:1.6;overflow-wrap:anywhere}
-    #new-qr{margin:12px auto 0;min-width:190px}
-    .status-line.error{color:#ff8994}.status-line.success{color:#64e6ab}
-    .lock-content h1{margin-bottom:8px}
-  </style>
 </head>
-<body>
-  <main class="screen lock-screen">
-    <div class="lock-orb orb-one"></div><div class="lock-orb orb-two"></div>
-    <div class="lock-top"><span class="brand-mini">BOS<span>.</span></span><span id="lock-date">--</span></div>
-    <section class="lock-content">
-      <div class="lock-clock" id="lock-clock">00:00</div>
-      <h1>Bilgisayar kilitli.</h1>
-      <p class="muted">Giriş bağlantısını telefonun kamerasıyla okut. Açılan sayfada <b>Girişi onayla</b> düğmesine bas.</p>
-      <div class="qr-panel"><div id="bos-qr" role="img" aria-label="Telefondan açılacak BOS giriş QR kodu"></div></div>
-      <p id="lock-status" class="status-line" aria-live="polite">Güvenli QR bağlantısı hazırlanıyor…</p>
-      <p id="qr-hint" class="qr-caption">Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olmalı.</p>
-      <button class="primary-btn" id="new-qr" type="button">Yeni QR oluştur</button>
+<body class="bos-login-screen">
+  <div class="login-backdrop-grid"></div><div class="login-glow login-glow-a"></div><div class="login-glow login-glow-b"></div>
+  <header class="bos-lock-top">
+    <div class="login-brand"><span class="login-brand-mark">B</span><span>BOS<span class="brand-period">.</span></span></div>
+    <div class="lock-date-group"><span>BUGÜN</span><strong id="lock-date">--</strong></div>
+  </header>
+
+  <main class="lock-layout">
+    <section class="lock-story">
+      <div class="secure-label"><i></i> BOS GÜVENLİ OTURUM</div>
+      <h1>Bilgisayarına<br><span>hoş geldin.</span></h1>
+      <p class="lock-description">Masaüstünü açmak için telefonundan giriş isteğini onayla. Her bağlantı sana özel ve kısa sürelidir.</p>
+      <div class="lock-time-card"><div class="lock-time-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></div><div><strong id="lock-clock">00:00</strong><span>YEREL SAAT</span></div></div>
+      <div class="lock-assurance">
+        <div class="assurance-row"><span class="assurance-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span><strong>Telefonla onay</strong><small>QR kodunu telefonunun kamerasıyla okut</small></span></div>
+        <div class="assurance-row"><span class="assurance-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0m-5 3a2.5 2.5 0 0 1 2 0"/><circle cx="12" cy="18" r="1"/></svg></span><span><strong>Aynı Wi-Fi ağı</strong><small>Telefon ve bilgisayar aynı ağa bağlı olmalı</small></span></div>
+      </div>
     </section>
-    <div class="lock-bottom"><span>BOS DESKTOP 1.1</span><span>PHONE APPROVAL</span></div>
+
+    <section class="lock-panel">
+      <div class="lock-panel-head">
+        <div class="panel-kicker">HIZLI VE GÜVENLİ GİRİŞ</div>
+        <h2>Telefonunla<br>onayla.</h2>
+        <p>Telefon kameranı aç ve aşağıdaki kodu okut.</p>
+      </div>
+      <div class="qr-panel">
+        <div id="bos-qr" role="img" aria-label="Telefondan açılacak BOS giriş QR kodu"></div>
+        <div class="qr-corner corner-tl"></div><div class="qr-corner corner-tr"></div>
+        <div class="qr-corner corner-bl"></div><div class="qr-corner corner-br"></div>
+      </div>
+      <div class="qr-status-line"><span class="qr-status-pulse"></span><p id="lock-status" class="status-line" aria-live="polite">Güvenli QR bağlantısı hazırlanıyor…</p></div>
+      <p id="qr-hint" class="qr-caption">QR kod hazır olduğunda telefonunla okut.</p>
+      <button class="primary-btn lock-refresh-btn" id="new-qr" type="button"><span>Yeni QR oluştur</span><span class="refresh-symbol">↻</span></button>
+      <div class="lock-expiry"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span>QR bağlantısı 150 saniye geçerlidir.</span></div>
+    </section>
   </main>
+
+  <footer class="bos-lock-footer"><span>BOS DESKTOP <b>1.2</b></span><span>GÜVENLİ OTURUM · YEREL AĞ</span></footer>
   <script src="./qrcode.min.js"></script>
   <script src="lock.js"></script>
 </body>
