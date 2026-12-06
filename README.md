@@ -1,6 +1,21 @@
-# BOS 1.2 — Telefonla QR Girişli Masaüstü
+# BOS 1.2 — Kişisel Masaüstü Projesi
 
 BOS bilgisayar ekranında tek kullanımlık bir QR bağlantısı gösterir. Telefonla okutunca **index2.html** onay sayfası açılır. Telefonda **Girişi onayla** düğmesine basıldığında bilgisayar otomatik olarak **index1.html** masaüstüne geçer.
+
+## Resmî BOS web sitesi
+
+Projenin tanıtım sitesi `website/` klasöründe bulunur ve GitHub Pages üzerinden yayınlanacak şekilde yapılandırılmıştır. Site; BOS'un kimliğini, arayüz önizlemesini, özelliklerini, QR giriş akışını ve kurulum bağlantılarını içerir.
+
+- `website/index.html` — resmî BOS ana sayfası
+- `website/styles.css` — site tasarımı ve animasyonlar
+- `website/site.js` — mobil menü, görünürlük animasyonları ve kopyalama etkileşimi
+- `website/assets/bos.svg` — BOS site logosu
+- `website/404.html` — bulunamayan sayfa
+- `.github/workflows/pages.yml` — GitHub Pages yayın iş akışı
+
+GitHub Pages deposu için Pages kaynağının **GitHub Actions** olarak seçilmiş olması gerekir. Yayın tamamlandığında adres `https://muhammed3000-beep.github.io/APPLE/` biçiminde olur.
+
+## Masaüstü uygulaması
 
 ## Sayfa düzeni
 - `index.html` — bilgisayarın QR kilit ekranı
