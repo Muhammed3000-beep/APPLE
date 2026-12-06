@@ -1,0 +1,8 @@
+{
+  "name": "BOS",
+  "version": "1.0.0",
+  "tagline": "Your Personal Desktop",
+  "defaultTheme": "dark",
+  "language": "tr-TR",
+  "qrPayload": "BOS-LOGIN:<secret-token>"
+}

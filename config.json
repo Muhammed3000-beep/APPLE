@@ -1,0 +1,9 @@
+{
+  "name": "BOS",
+  "version": "1.0.0",
+  "tagline": "Your Personal Desktop",
+  "resolution": "Full HD ready",
+  "qrPayload": "BOS-LOGIN:nL4_YbM1kOtfuCaQSjlz5zDPqqkdzqqo",
+  "defaultTheme": "dark",
+  "language": "tr-TR"
+}
