@@ -4,118 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <meta name="description" content="BOS — browser-based desktop environment">
-  <title>BOS — Desktop</title>
+  <meta name="description" content="BOS — telefon ile QR onaylı bilgisayar girişi">
+  <title>BOS — Güvenli Giriş</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/bos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .qr-panel{width:min(300px,78vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;margin:22px auto;display:grid;place-items:center}
+    #bos-qr{width:100%!important;height:auto!important;max-width:280px}
+    .lock-content{width:min(540px,92vw)}
+    .qr-caption{font-size:11px;color:#8fa2bf;line-height:1.6;overflow-wrap:anywhere}
+    #new-qr{margin:12px auto 0;min-width:190px}
+    .status-line.error{color:#ff8994}.status-line.success{color:#64e6ab}
+    .lock-content h1{margin-bottom:8px}
+  </style>
 </head>
 <body>
-  <div id="boot-screen" class="screen boot-screen">
-    <div class="boot-logo">BOS<span>.</span></div>
-    <div class="boot-caption">YOUR PERSONAL DESKTOP</div>
-    <div class="boot-track"><i></i></div>
-    <p>Başlatılıyor…</p>
-  </div>
-
-  <main id="lock-screen" class="screen lock-screen hidden">
+  <main class="screen lock-screen">
     <div class="lock-orb orb-one"></div><div class="lock-orb orb-two"></div>
     <div class="lock-top"><span class="brand-mini">BOS<span>.</span></span><span id="lock-date">--</span></div>
     <section class="lock-content">
       <div class="lock-clock" id="lock-clock">00:00</div>
-      <h1>Hoş geldin.</h1>
-      <p class="muted">BOS oturumunu açmak için güvenli QR anahtarını okut.</p>
-      <div class="lock-actions">
-        <button class="primary-btn" id="start-scan">▦ &nbsp; QR KODU OKUT</button>
-        <button class="ghost-btn" id="show-key">QR anahtarımı göster</button>
-      </div>
-      <p id="lock-status" class="status-line" aria-live="polite">Kilitli oturum · Kamera izni gereklidir</p>
+      <h1>Bilgisayar kilitli.</h1>
+      <p class="muted">Giriş bağlantısını telefonun kamerasıyla okut. Açılan sayfada <b>Girişi onayla</b> düğmesine bas.</p>
+      <div class="qr-panel"><canvas id="bos-qr" aria-label="Telefondan açılacak BOS giriş QR kodu"></canvas></div>
+      <p id="lock-status" class="status-line" aria-live="polite">Güvenli QR bağlantısı hazırlanıyor…</p>
+      <p id="qr-hint" class="qr-caption">Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olmalı.</p>
+      <button class="primary-btn" id="new-qr" type="button">Yeni QR oluştur</button>
     </section>
-    <div class="lock-bottom"><span> BOS DESKTOP 1.0 </span><span>LOCAL SESSION</span></div>
+    <div class="lock-bottom"><span>BOS DESKTOP 1.1</span><span>PHONE APPROVAL</span></div>
   </main>
-
-  <main id="desktop" class="desktop hidden">
-    <aside class="sidebar">
-      <div class="side-brand">BOS<span>.</span></div>
-      <div class="side-caption">WORKSPACE</div>
-      <button class="nav-item active" data-page="home"><span>⌂</span> Genel Bakış</button>
-      <button class="nav-item" data-page="files"><span>▤</span> Dosyalar</button>
-      <button class="nav-item" data-page="web"><span>◎</span> Web</button>
-      <button class="nav-item" data-page="notes"><span>▧</span> Not Defteri</button>
-      <button class="nav-item" data-page="calculator"><span>＋</span> Hesap Makinesi</button>
-      <div class="side-spacer"></div>
-      <div class="side-caption">SYSTEM</div>
-      <button class="nav-item" data-page="system"><span>◈</span> Sistem</button>
-      <button class="nav-item" data-page="settings"><span>⚙</span> Ayarlar</button>
-      <div class="profile-card"><div class="avatar">B</div><div><strong>BOS User</strong><small>Yerel oturum</small></div></div>
-    </aside>
-
-    <section class="main-area">
-      <header class="topbar">
-        <div class="breadcrumb"><span>BOS</span><b>/</b><strong id="page-title">Genel Bakış</strong></div>
-        <div class="topbar-right"><span class="online-dot"></span><span id="network-label">Çevrimiçi</span><span class="top-divider"></span><span id="top-clock">--:--</span><button class="icon-btn" id="lock-now" title="Ekranı kilitle">⌑</button></div>
-      </header>
-
-      <div class="page-wrap">
-        <section class="page active" id="page-home">
-          <div class="welcome-row"><div><div class="eyebrow">BOS DESKTOP / 01</div><h1>İyi günler<span>.</span></h1><p class="muted">Çalışma alanın hazır. Nereden başlamak istersin?</p></div><div class="date-card"><div id="home-day">PAZAR</div><strong id="home-date">06.12.2026</strong></div></div>
-          <div class="hero-card"><div class="hero-copy"><div class="eyebrow">PERSONAL WORKSPACE</div><h2>Her şey tek<br>bir yerde.</h2><p>Dosyalarını düzenle, notlarını tut ve web'e hızlıca eriş.</p><button class="light-btn" data-open="files">Dosyaları aç <span>↗</span></button></div><div class="hero-art"><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-core">B</div><div class="floating-chip chip-a">BOS / 1.0</div><div class="floating-chip chip-b">SYSTEM READY</div></div></div>
-          <div class="section-heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>Uygulamalar</h2></div><span class="muted">Sık kullanılanlar</span></div>
-          <div class="app-grid">
-            <button class="app-card" data-open="files"><span class="app-icon blue">▤</span><strong>Dosyalar</strong><small>Yerel dosyaların</small></button>
-            <button class="app-card" data-open="web"><span class="app-icon purple">◎</span><strong>Web</strong><small>İnternete bağlan</small></button>
-            <button class="app-card" data-open="notes"><span class="app-icon orange">▧</span><strong>Not Defteri</strong><small>Fikirlerini kaydet</small></button>
-            <button class="app-card" data-open="calculator"><span class="app-icon green">＋</span><strong>Hesap Makinesi</strong><small>Hızlı hesaplama</small></button>
-            <button class="app-card" data-open="system"><span class="app-icon cyan">◈</span><strong>Sistem</strong><small>Cihaz bilgileri</small></button>
-            <button class="app-card" data-open="settings"><span class="app-icon gray">⚙</span><strong>Ayarlar</strong><small>BOS'u kişiselleştir</small></button>
-          </div>
-          <div class="bottom-widgets"><div class="widget"><div class="widget-label">SİSTEM DURUMU</div><div class="widget-main"><span class="online-dot"></span><strong id="home-status">Her şey yolunda</strong></div><small class="muted">Tarayıcı tabanlı yerel oturum</small></div><div class="widget"><div class="widget-label">NOTLAR</div><div class="widget-main"><strong id="note-count">0</strong><span class="muted">kaydedilmiş karakter</span></div><button class="text-btn" data-open="notes">Notlara git →</button></div></div>
-        </section>
-
-        <section class="page" id="page-files">
-          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / FILES</div><h1>Dosyalar</h1><p class="muted">Seçtiğin dosyaları bu oturumda görüntüle.</p></div><div class="button-row"><label class="primary-btn file-pick">＋ Dosya seç<input id="file-input" type="file" multiple hidden></label><label class="secondary-btn file-pick">Klasör seç<input id="folder-input" type="file" webkitdirectory multiple hidden></label></div></div>
-          <div class="panel"><div class="panel-head"><strong>Seçilen dosyalar</strong><span class="muted" id="file-count">Henüz dosya seçilmedi</span></div><div id="file-list" class="file-list empty-state">Dosya eklemek için “Dosya seç” veya “Klasör seç” düğmesini kullan.</div></div>
-          <p class="hint">Güvenlik nedeniyle tarayıcı yalnızca senin seçtiğin dosyalara erişebilir; tüm diski kendiliğinden tarayamaz.</p>
-        </section>
-
-        <section class="page" id="page-web">
-          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / WEB</div><h1>Web</h1><p class="muted">Bir adres girerek web sitesini yeni sekmede aç.</p></div></div>
-          <div class="web-search panel"><div class="web-mark">◎</div><form id="web-form"><input id="web-url" type="text" placeholder="Bir web adresi veya arama yaz…" autocomplete="url"><button class="primary-btn">Git ↗</button></form></div>
-          <div class="quick-links"><button data-url="https://www.google.com">Google <span>↗</span></button><button data-url="https://www.youtube.com">YouTube <span>↗</span></button><button data-url="https://github.com">GitHub <span>↗</span></button><button data-url="https://www.wikipedia.org">Wikipedia <span>↗</span></button></div>
-          <p class="hint">Bazı siteler güvenlik politikaları nedeniyle BOS içinde gömülü görüntülenemez; bu nedenle yeni sekmede açılır.</p>
-        </section>
-
-        <section class="page" id="page-notes">
-          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / NOTES</div><h1>Not Defteri</h1><p class="muted">Notların bu tarayıcıda yerel olarak saklanır.</p></div><div class="button-row"><button class="secondary-btn" id="download-note">Dışa aktar</button><button class="primary-btn" id="save-note">Kaydet</button></div></div>
-          <div class="panel notes-panel"><input id="note-title" class="note-title" placeholder="Not başlığı"><textarea id="note-body" placeholder="Aklındakileri buraya yaz…"></textarea><div class="note-footer"><span id="save-state">Otomatik kayıt açık</span><span id="char-count">0 karakter</span></div></div>
-        </section>
-
-        <section class="page" id="page-calculator">
-          <div class="page-heading"><div><div class="eyebrow">TOOLS / CALCULATOR</div><h1>Hesap Makinesi</h1><p class="muted">Temel matematik işlemleri.</p></div></div>
-          <div class="calculator panel"><div class="calc-screen"><small>BOS CALCULATOR</small><input id="calc-expression" placeholder="0" inputmode="decimal"><div id="calc-result">Sonuç burada görünecek</div></div><div class="calc-grid"><button data-calc="clear">C</button><button data-calc="(" >(</button><button data-calc=")">)</button><button data-calc="÷">÷</button><button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="×">×</button><button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button><button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button><button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="equals" class="equals">=</button></div></div>
-        </section>
-
-        <section class="page" id="page-system">
-          <div class="page-heading"><div><div class="eyebrow">SYSTEM / OVERVIEW</div><h1>Sistem</h1><p class="muted">Tarayıcının ve cihazının erişime açık bilgileri.</p></div></div>
-          <div class="info-grid" id="system-info"></div>
-          <p class="hint">BOS bir web uygulamasıdır. Bu bilgiler ana işletim sisteminin tüm donanım/sistem verilerini temsil etmez.</p>
-        </section>
-
-        <section class="page" id="page-settings">
-          <div class="page-heading"><div><div class="eyebrow">SYSTEM / PREFERENCES</div><h1>Ayarlar</h1><p class="muted">BOS masaüstü deneyimini düzenle.</p></div></div>
-          <div class="panel settings-panel"><div class="setting-row"><div><strong>Görünüm</strong><small class="muted">Açık veya koyu tema</small></div><button class="secondary-btn" id="theme-toggle">Temayı değiştir</button></div><div class="setting-row"><div><strong>QR kilit anahtarı</strong><small class="muted">Bu cihaza ait QR anahtarını görüntüle</small></div><button class="secondary-btn" id="settings-show-qr">QR anahtarını göster</button></div><div class="setting-row"><div><strong>Oturumu kilitle</strong><small class="muted">QR okutulmadan masaüstü açılmaz</small></div><button class="primary-btn" id="settings-lock">Şimdi kilitle</button></div><div class="setting-row"><div><strong>Yerel veriler</strong><small class="muted">Notları ve ayarları JSON olarak indir</small></div><button class="secondary-btn" id="export-data">JSON dışa aktar</button></div></div>
-          <p class="hint warning">QR kodu bir erişim anahtarıdır. Bu görsele sahip olan kişi BOS oturumunu açabilir. Başkalarıyla paylaşma.</p>
-        </section>
-      </div>
-      <footer class="taskbar"><div class="taskbar-brand">B<span>.</span></div><span class="taskbar-divider"></span><button class="task-app active" data-open="home" title="Ana ekran">⌂</button><button class="task-app" data-open="files" title="Dosyalar">▤</button><button class="task-app" data-open="web" title="Web">◎</button><button class="task-app" data-open="notes" title="Notlar">▧</button><div class="taskbar-spacer"></div><span class="taskbar-status"><i class="online-dot"></i> BOS hazır</span><button class="task-power" id="power-menu" title="Güç menüsü">⏻</button></footer>
-    </section>
-  </main>
-
-  <div class="modal hidden" id="scanner-modal"><div class="modal-card scanner-card"><button class="modal-close" data-close="scanner-modal">×</button><div class="eyebrow">SECURE ACCESS</div><h2>QR kodunu okut</h2><p class="muted">BOS QR anahtarını kameraya göster.</p><video id="camera-video" autoplay muted playsinline></video><div id="scan-message" class="status-line">Kamera başlatılıyor…</div><button class="secondary-btn full-btn" data-close="scanner-modal">Vazgeç</button></div></div>
-  <div class="modal hidden" id="key-modal"><div class="modal-card key-card"><button class="modal-close" data-close="key-modal">×</button><div class="eyebrow">YOUR BOS ACCESS KEY</div><h2>QR anahtarın</h2><img src="qr-key.png" alt="BOS giriş QR anahtarı" class="key-image"><p class="muted">QR görselini indirip başka bir ekranda aç. BOS kamerasıyla bu kodu okut.</p><a class="primary-btn download-key" href="qr-key.png" download="BOS-QR-Key.png">QR kodunu indir ↓</a><p class="tiny-warning">Bu kodu gizli tut. QR anahtarını bilen herkes oturumu açabilir.</p></div></div>
-  <div class="modal hidden" id="power-modal"><div class="modal-card"><button class="modal-close" data-close="power-modal">×</button><div class="eyebrow">POWER OPTIONS</div><h2>BOS güç menüsü</h2><p class="muted">Web sürümü bilgisayarı kapatamaz veya yeniden başlatamaz.</p><div class="power-actions"><button class="primary-btn" id="power-lock">Ekranı kilitle</button><button class="secondary-btn" id="power-reload">BOS'u yenile</button></div></div></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="lock.js"></script>
 </body>
 </html>
