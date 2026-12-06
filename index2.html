@@ -41,7 +41,9 @@
       button.disabled=true;button.textContent='Onay gönderiliyor…';
       try{
         const response=await fetch('./api/approve',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({token})});
-        const result=await response.json();
+        const raw=await response.text();
+        let result;
+        try{result=JSON.parse(raw);}catch(_){throw new Error('BOS sunucusu yerine HTML sayfası yanıt verdi. Telefon ve bilgisayar aynı Wi-Fi ağında olmalı; bilgisayardaki ./start.sh sunucusunu açık tut.');}
         if(!response.ok)throw new Error(result.message||'Giriş isteği geçersiz veya süresi dolmuş.');
         statusEl.textContent='✓ Giriş onaylandı. Bilgisayar ekranına dönebilirsin.';
         statusEl.className='success';button.textContent='Onaylandı';
