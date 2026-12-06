@@ -20,11 +20,20 @@ async function init(){
 }
 function updateClock(){
   const now = new Date();
-  $('lock-clock').textContent = now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-  $('lock-date').textContent = now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('top-clock').textContent = now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-  $('home-day').textContent = now.toLocaleDateString('tr-TR',{weekday:'long'}).toLocaleUpperCase('tr-TR');
-  $('home-date').textContent = now.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const time = now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  const date = now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const day = now.toLocaleDateString('tr-TR',{weekday:'long'}).toLocaleUpperCase('tr-TR');
+  const shortDate = now.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const lockClock = $('lock-clock');
+  const lockDate = $('lock-date');
+  const topClock = $('top-clock');
+  const homeDay = $('home-day');
+  const homeDate = $('home-date');
+  if(lockClock) lockClock.textContent = time;
+  if(lockDate) lockDate.textContent = date;
+  if(topClock) topClock.textContent = time;
+  if(homeDay) homeDay.textContent = day;
+  if(homeDate) homeDate.textContent = shortDate;
 }
 function bindEvents(){
   $('start-scan').addEventListener('click',startScanner);
