@@ -1,11 +1,11 @@
-# BOS 1.1 — Telefonla QR Girişli Masaüstü
+# BOS 1.2 — Telefonla QR Girişli Masaüstü
 
 BOS bilgisayar ekranında tek kullanımlık bir QR bağlantısı gösterir. Telefonla okutunca **index2.html** onay sayfası açılır. Telefonda **Girişi onayla** düğmesine basıldığında bilgisayar otomatik olarak **index1.html** masaüstüne geçer.
 
 ## Sayfa düzeni
 - `index.html` — bilgisayarın QR kilit ekranı
-- `index1.html` — BOS masaüstü / ana sayfa
-- `index2.html` — telefonun açtığı giriş onay sayfası
+- `index1.html` — BOS masaüstü / ana sayfa (ikonlu, animasyonlu arayüz)
+- `index2.html` — telefonun açtığı giriş onay sayfası (mobil uyumlu tasarım)
 - `app.js`, `styles.css`, `config.json` — masaüstü arayüzü ve ayarları
 - `lock.js` — bilgisayarda QR oluşturma ve onay bekleme
 - `qrcode.min.js` — QR kod üretim kütüphanesi (APPLE deposunda yerel; CDN gerekmez)
