@@ -4,12 +4,19 @@ const pageNames = {home:'Genel Bakış',files:'Dosyalar',web:'Web',notes:'Not De
 
 async function init(){
   try { const response = await fetch('./config.json'); if(!response.ok) throw new Error('config.json okunamadı'); config = await response.json(); }
-  catch(e){ $('lock-status').textContent = 'config.json yüklenemedi. BOS klasörünü yerel sunucudan aç.'; return; }
+  catch(e){ const status=$('lock-status'); if(status) status.textContent = 'config.json yüklenemedi. BOS klasörünü yerel sunucudan aç.'; return; }
   const savedTheme = localStorage.getItem('bos-theme') || config.defaultTheme || 'dark';
   if(savedTheme === 'light') document.body.classList.add('light');
   updateClock(); setInterval(updateClock,1000);
-  $('boot-screen').classList.add('hidden'); $('lock-screen').classList.remove('hidden');
-  bindEvents(); updateSystem(); loadNotes();
+  $('boot-screen').classList.add('hidden');
+  if(document.body.dataset.bosPage === 'desktop'){
+    $('lock-screen').classList.add('hidden');
+    $('desktop').classList.remove('hidden');
+    bindEvents(); updateSystem(); loadNotes(); showPage('home');
+  } else {
+    $('lock-screen').classList.remove('hidden');
+    bindEvents(); updateSystem(); loadNotes();
+  }
 }
 function updateClock(){
   const now = new Date();
@@ -21,13 +28,13 @@ function updateClock(){
 }
 function bindEvents(){
   $('start-scan').addEventListener('click',startScanner);
-  $('show-key').addEventListener('click',()=>showModal('key-modal'));
+  $('show-key').addEventListener('click',()=>{location.href='./index.html';});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
   document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.open)));
   $('lock-now').addEventListener('click',lockDesktop);
   $('settings-lock').addEventListener('click',lockDesktop);
-  $('settings-show-qr').addEventListener('click',()=>showModal('key-modal'));
+  $('settings-show-qr').addEventListener('click',()=>{location.href='./index.html';});
   $('theme-toggle').addEventListener('click',toggleTheme);
   $('power-menu').addEventListener('click',()=>showModal('power-modal'));
   $('power-lock').addEventListener('click',()=>{closeModal('power-modal');lockDesktop();});
@@ -53,7 +60,11 @@ function showPage(name){
   if(name==='system') updateSystem();
 }
 function showDesktop(){ $('lock-screen').classList.add('hidden'); $('desktop').classList.remove('hidden'); showPage('home'); }
-function lockDesktop(){ $('desktop').classList.add('hidden'); $('lock-screen').classList.remove('hidden'); $('lock-status').textContent='Kilitli oturum · QR anahtarını okut'; }
+function lockDesktop(){
+  fetch('./api/lock',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+    .catch(()=>{})
+    .finally(()=>{ location.href='./index.html'; });
+}
 function showModal(id){$(id).classList.remove('hidden');}
 function closeModal(id){$(id).classList.add('hidden');if(id==='scanner-modal')stopScanner();}
 function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
@@ -80,8 +91,7 @@ async function scanFrame(){
       const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);const result=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:'dontInvert'});if(result)decoded=result.data;
     }
     if(decoded){
-      if(decoded===config.qrPayload){stopScanner();closeModal('scanner-modal');showDesktop();toast('BOS oturumu açıldı.');return;}
-      $('scan-message').textContent='Bu QR anahtarı BOS ile eşleşmiyor.';
+      $('scan-message').textContent='BOS girişi telefon üzerinden onaylanır. Bilgisayardaki QR kodu telefonunla okut.';
     }
   }
   if(scanActive)setTimeout(scanFrame,180);
